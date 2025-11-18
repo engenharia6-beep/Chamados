@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Solicitação de Reparo ou Assistência</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #555;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #007BFF;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .success {
+      margin-top: 20px;
+      text-align: center;
+      color: green;
+      font-weight: bold;
+    }
+    .error {
+      margin-top: 20px;
+      text-align: center;
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Solicitação de Reparo ou Assistência</h2>
+    <form id="assistenciaForm">
+      <label for="nome">Nome</label>
+      <input type="text" name="nome" required>
+
+      <label for="telefone">Telefone</label>
+      <input type="text" name="telefone" required>
+
+      <label for="email">E-mail</label>
+      <input type="email" name="email" required>
+
+      <label for="produto">Produto/Serviço</label>
+      <input type="text" name="produto" required>
+
+      <label for="descricao">Descrição do Problema</label>
+      <textarea name="descricao" rows="5" required></textarea>
+
+      <button type="submit">Enviar Solicitação</button>
+    </form>
+    <div id="mensagem"></div>
+  </div>
+
+  <script>
+    const scriptURL = "COLE_AQUI_SEU_WEBAPP_URL"; // URL do Web App do Apps Script
+    const form = document.getElementById("assistenciaForm");
+    const mensagem = document.getElementById("mensagem");
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      fetch(scriptURL, { method: "POST", body: new FormData(form)})
+        .then(response => {
+          mensagem.innerHTML = "<p class='success'>Solicitação enviada com sucesso!</p>";
+          form.reset();
+        })
+        .catch(error => {
+          mensagem.innerHTML = "<p class='error'>Erro ao enviar: " + error.message + "</p>";
+        });
+    });
+  </script>
+</body>
+</html>
